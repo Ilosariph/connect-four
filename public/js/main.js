@@ -1,3 +1,5 @@
+import { pages as howtoPages } from './howto.js';
+import { createTutorial } from './tutorial.js';
 import { aiMove, COLS, dropRow, emptyBoard, isFull, LEVELS, play, RED, ROWS, winAt, YELLOW } from './connect4.js';
 
 const $ = s => document.querySelector(s);
@@ -721,3 +723,7 @@ if (roomParam.length === 4) {
 } else {
   render();
 }
+
+// ── How to play ──
+const tutorial = createTutorial({ pages: howtoPages, button: $('#helpBtn') });
+$('#howtoBtn').addEventListener('click', () => tutorial.open());
