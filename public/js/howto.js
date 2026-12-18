@@ -4,7 +4,7 @@ import { caption, chips, el, keycap, steps } from './tutorial.js';
 const ROWS = 6;
 const COLS = 7;
 
-function miniBoard(stage, bw = 160) {
+function miniBoard(stage, bw = 215) {
   const wrap = el('div', 'board-wrap', stage);
   wrap.style.setProperty('--bw', `${bw}px`);
   const preview = el('div', 'preview', wrap, '<i class="disc"></i>');

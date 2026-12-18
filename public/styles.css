@@ -368,7 +368,7 @@ kbd { font-family: inherit; font-size: 0.75rem; padding: 0 0.3rem; border: 1px s
 .tut-overlay[hidden] { display: none; }
 .tut-box {
   position: relative;
-  width: min(480px, 100%);
+  width: min(540px, 100%);
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   background: var(--tut-bg);
@@ -383,7 +383,7 @@ kbd { font-family: inherit; font-size: 0.75rem; padding: 0 0.3rem; border: 1px s
 .tut-close { position: absolute; top: 0.55rem; right: 0.6rem; border: 0 !important; background: none !important; font-size: 1.4rem; line-height: 1; padding: 0.15rem 0.4rem; color: var(--tut-muted); }
 .tut-stage {
   position: relative;
-  height: 190px;
+  height: 260px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -450,8 +450,8 @@ kbd { font-family: inherit; font-size: 0.75rem; padding: 0 0.3rem; border: 1px s
   border: 2px solid var(--accent);
   opacity: 0;
 }
-.tut-pointer.press::after { animation: tut-tap 0.45s 0.3s ease-out; }
-.tut-pointer.long::after { animation: tut-tap 0.9s 0.3s ease-out; }
+.tut-pointer.press::after { animation: tut-tap 0.45s ease-out; }
+.tut-pointer.long::after { animation: tut-tap 0.9s ease-out; }
 .tut-pointer.right { background: rgba(196, 93, 62, 0.4); }
 .tut-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; max-width: 92%; }
 .tut-chip {
