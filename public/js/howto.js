@@ -1,5 +1,6 @@
 // Tutorial pages: scripted games on a mini board built from the real board markup + CSS.
 import { caption, chips, el, keycap, steps } from './tutorial.js';
+import { t } from './i18n.js';
 
 const ROWS = 6;
 const COLS = 7;
@@ -66,28 +67,28 @@ function playMoves(stage, moves, win, end) {
     const hovering = k % 2 === 1 && n < moves.length;
     const turn = n % 2 ? 'yellow' : 'red';
     b.set(moves.slice(0, n), { hover: hovering ? moves[n] : null, turn, win: k === d.length - 1 ? win : null });
-    cap.set(k === d.length - 1 ? end : n < moves.length ? `${turn === 'red' ? 'Red' : 'Yellow'} to move` : '');
+    cap.set(k === d.length - 1 ? end : n < moves.length ? t('{name} to move', { name: turn === 'red' ? t('Red') : t('Yellow') }) : '');
   });
 }
 
 export const pages = [
   {
-    title: 'Drop a disc',
-    text: 'Players take turns dropping a disc into one of the seven columns. It falls to the <b>lowest free space</b>. Line up <b>four in a row</b> to win.',
-    scene: stage => playMoves(stage, [3, 3, 2, 6, 4, 5, 1], [[5, 1], [5, 2], [5, 3], [5, 4]], 'Red wins!'),
+    title: t('Drop a disc'),
+    text: t('Players take turns dropping a disc into one of the seven columns. It falls to the <b>lowest free space</b>. Line up <b>four in a row</b> to win.'),
+    scene: stage => playMoves(stage, [3, 3, 2, 6, 4, 5, 1], [[5, 1], [5, 2], [5, 3], [5, 4]], t('Red wins!')),
   },
   {
-    title: 'Any direction',
-    text: 'Four in a row counts <b>across, down or diagonally</b>. Watch for diagonals – they\'re the easiest to miss. If the board fills up first, it\'s a <b>draw</b>.',
-    scene: stage => playMoves(stage, [0, 1, 1, 2, 2, 3, 2, 3, 3, 6, 3], [[5, 0], [4, 1], [3, 2], [2, 3]], 'Diagonal – Red wins!'),
+    title: t('Any direction'),
+    text: t('Four in a row counts <b>across, down or diagonally</b>. Watch for diagonals – they\'re the easiest to miss. If the board fills up first, it\'s a <b>draw</b>.'),
+    scene: stage => playMoves(stage, [0, 1, 1, 2, 2, 3, 2, 3, 3, 6, 3], [[5, 0], [4, 1], [3, 2], [2, 3]], t('Diagonal – Red wins!')),
   },
   {
-    title: 'Ways to play',
-    text: 'Play the <b>computer</b> on three levels, pass one device between <b>two players</b>, or play a friend <b>online</b>: create a room and share its 4-letter code or invite link, or use quick match.',
+    title: t('Ways to play'),
+    text: t('Play the <b>computer</b> on three levels, pass one device between <b>two players</b>, or play a friend <b>online</b>: create a room and share its 4-letter code or invite link, or use quick match.'),
     scene(stage) {
       stage.style.flexDirection = 'column';
-      const c = chips(stage, ['🖥 vs Computer', '👥 Same device', '🌐 Online · room K7QF']);
-      const lv = chips(stage, ['Easy', 'Normal', 'Hard']);
+      const c = chips(stage, [`🖥 ${t('vs Computer')}`, `👥 ${t('Same device')}`, `🌐 ${t('Online · room {code}', { code: 'K7QF' })}`]);
+      const lv = chips(stage, [t('Easy'), t('Normal'), t('Hard')]);
       return steps([1.4, 0.7, 0.7, 1.4, 1.8], k => {
         c.set(k < 3 ? 0 : k === 3 ? 1 : 2);
         lv.set(k < 3 ? k : -1);
@@ -96,8 +97,8 @@ export const pages = [
     },
   },
   {
-    title: 'Keyboard',
-    text: '<kbd>←</kbd> <kbd>→</kbd> pick a column, <kbd>Enter</kbd> or <kbd>↓</kbd> drops. Or press <kbd>1</kbd>–<kbd>7</kbd> to drop straight into a column. <kbd>?</kbd> opens this guide.',
+    title: t('Keyboard'),
+    text: t('<kbd>←</kbd> <kbd>→</kbd> pick a column, <kbd>Enter</kbd> or <kbd>↓</kbd> drops. Or press <kbd>1</kbd>–<kbd>7</kbd> to drop straight into a column. <kbd>?</kbd> opens this guide.'),
     scene(stage) {
       const b = miniBoard(stage);
       const key = keycap(stage);
